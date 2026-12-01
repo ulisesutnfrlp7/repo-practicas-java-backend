@@ -1,0 +1,84 @@
+@baseUrl = http://localhost:8080/api
+
+### Crear departamento
+POST {{baseUrl}}/departamentos
+Content-Type: application/json
+
+{
+  "nombre": "Sistemas",
+  "descripcion": "Desarrollo y soporte tecnológico"
+}
+
+### Listar departamentos
+GET {{baseUrl}}/departamentos
+
+### Crear puesto
+POST {{baseUrl}}/puestos
+Content-Type: application/json
+
+{
+  "nombre": "Desarrollador Backend",
+  "descripcion": "Desarrollo de APIs Java",
+  "nivel": "Junior",
+  "departamentoId": 1
+}
+
+### Listar puestos por departamento
+GET {{baseUrl}}/puestos?departamentoId=1
+
+### Crear empleado
+POST {{baseUrl}}/empleados
+Content-Type: application/json
+
+{
+  "nombre": "Ana",
+  "apellido": "Pérez",
+  "dni": "40123456",
+  "email": "ana.perez@example.com",
+  "telefono": "1122334455",
+  "fechaNacimiento": "1998-06-15",
+  "fechaIngreso": "2024-03-01",
+  "departamentoId": 1,
+  "puestoId": 1
+}
+
+### Listar empleados
+GET {{baseUrl}}/empleados
+
+### Buscar empleado
+GET {{baseUrl}}/empleados/1
+
+### Actualizar empleado
+PUT {{baseUrl}}/empleados/1
+Content-Type: application/json
+
+{
+  "nombre": "Ana",
+  "apellido": "Pérez",
+  "email": "ana.perez@example.com",
+  "telefono": "1199887766",
+  "departamentoId": 1,
+  "puestoId": 1
+}
+
+### Probar validación inválida
+POST {{baseUrl}}/empleados
+Content-Type: application/json
+
+{
+  "nombre": "",
+  "apellido": "Pérez",
+  "dni": "123",
+  "email": "correo-invalido",
+  "telefono": "",
+  "fechaNacimiento": "2030-01-01",
+  "fechaIngreso": "2024-01-01",
+  "departamentoId": 1,
+  "puestoId": 1
+}
+
+### Dar de baja empleado
+DELETE {{baseUrl}}/empleados/1
+
+### Probar empleado inexistente
+GET {{baseUrl}}/empleados/999999
