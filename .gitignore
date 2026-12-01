@@ -1,5 +1,17 @@
 # ---------------------------------------------------------------
-# Proyecto Java SE sin build tool: los .class se generan con javac
+# Credenciales locales (se sube solo application.properties.example)
+# ---------------------------------------------------------------
+src/main/resources/application.properties
+
+# ---------------------------------------------------------------
+# Frontend Angular
+# ---------------------------------------------------------------
+frontend/node_modules/
+frontend/.angular/
+frontend/dist/
+
+# ---------------------------------------------------------------
+# Compilacion (javac / Maven)
 # ---------------------------------------------------------------
 
 # Carpeta de salida de la compilacion (javac -d out)
